@@ -1,0 +1,39 @@
+---
+
+- name: System info and privilege escalation demo
+
+  hosts: localhost
+
+  connection: local
+
+  gather_facts: true
+
+  tasks:
+
+    - name: Print OS family
+
+      debug:
+
+        msg: "OS: {{ ansible_os_family }}"
+
+    - name: Print hostname
+
+      debug:
+
+        msg: "Hostname: {{ ansible_hostname }}"
+
+    - name: Create directory with become
+
+      become: true
+
+      file:
+
+        path: /tmp/ansible_exercise
+
+        state: directory
+
+    - name: Print completion message
+
+      debug:
+
+        msg: "System info gathered and directory created"
