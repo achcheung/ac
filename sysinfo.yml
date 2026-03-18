@@ -2,7 +2,7 @@
 
 - name: System info and privilege escalation demo
 
-  hosts: localhost
+  hosts: all
 
   connection: local
 
